@@ -161,7 +161,7 @@ async def main():
         n = len(found)
         first_card = found[0][0]["name"]
         subject = "🔎 New listing: %s" % first_card if n == 1 else "🔎 %d new listings for your cards" % n
-        intro = "A card you're looking for just appeared. Check it out!" if n == 1 else "%d new listings just appeared for cards you're looking for. Check them out!" % n
+        intro = "A card you might be looking for just appeared. Check it out!" if n == 1 else "%d new listings just appeared for cards you might be looking for. Check them out!" % n
         inner = "".join(listing(c, it) for c, it in found)
         text = "Hi Mae!\n\n" + "\n\n".join("%s (%s)\n%s – %s\n%s" % (c["name"], it["site"], it["title"], it["price"], it["url"]) for c, it in found)
         send(subject, page("Hi Mae! 🔎", intro, inner), text)
