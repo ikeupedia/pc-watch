@@ -12,7 +12,7 @@ STATE.setdefault("seen", {})
 STATE.setdefault("fails", {})
 STATE.setdefault("warned", {})
 UA = {"User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148"}
-FAIL_LIMIT = 6
+FAIL_LIMIT = 10
 
 
 def bunjang_items(data):
