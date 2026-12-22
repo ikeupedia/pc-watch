@@ -126,7 +126,6 @@ def listing(card, it):
 
 async def main():
     found, ok, bad = [], set(), set()
-    first = not STATE["seen"]
     async with httpx.AsyncClient() as client:
         m = Mercapi()
         for card in WATCH:
@@ -144,7 +143,7 @@ async def main():
                         if key in STATE["seen"]:
                             continue
                         STATE["seen"][key] = int(time.time())
-                        if wanted(it, card) and not first:
+                        if wanted(it, card):
                             found.append((card, it))
                     await asyncio.sleep(2)
     for site in ("Bunjang", "Mercari"):

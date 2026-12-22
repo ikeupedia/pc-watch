@@ -1,9 +1,9 @@
 [
   {
-    "name": "Test: Jake photocards",
-    "bunjang": ["제이크 포카"],
-    "mercari": ["ジェイク トレカ"],
-    "must": [],
-    "exclude": []
+    "name": "Bloody Paradise Weverse merch +70k",
+    "bunjang": ["제이크 블러디 파라다이스", "제이크 블파 위버스", "jake bloody paradise"],
+    "mercari": ["ジェイク bloody paradise", "ジェイク ブラッディパラダイス", "ジェイク ブラパラ", "jake bloody paradise"],
+    "must": ["제이크|jake|ジェイク|ｼﾞｪｲｸ", "블러디|블파|bloody|ブラッディ|ブラパラ"],
+    "exclude": ["엔진반", "앨범", "アルバム", "エンジン盤", "와펜", "패치", "ワッペン", "パッチ", "사녹", "공방"]
   }
 ]
