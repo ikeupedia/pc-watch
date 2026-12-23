@@ -1,4 +1,4 @@
-import asyncio, json, os, html, time
+import asyncio, datetime, json, os, html, time
 from pathlib import Path
 import httpx
 from mercapi import Mercapi
@@ -43,6 +43,14 @@ async def search_bunjang(client, q):
     for it in bunjang_items(r.json()):
         if it.get("status") not in (None, "SELLING"):
             continue
+        up = it.get("updatedAt")
+        if up:
+            try:
+                when = datetime.datetime.fromisoformat(up.replace("Z", "+00:00").split(".")[0].split("+")[0]).replace(tzinfo=datetime.timezone.utc)
+                if datetime.datetime.now(datetime.timezone.utc) - when > datetime.timedelta(days=3):
+                    continue
+            except ValueError:
+                pass
         img = (it.get("productImage") or "").replace("{res}", "300")
         res.append({
             "id": "bj-%s" % it["pid"],
