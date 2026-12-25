@@ -29,12 +29,12 @@ jobs:
           git config user.email "ikeupedia@users.noreply.github.com"
           end=$((SECONDS + 55 * 60))
           while [ $SECONDS -lt $end ]; do
-            git pull -q --rebase || git rebase --abort
+            git pull -q --rebase || git rebase --abort || true
             python watch.py || true
-            git add state.json
+            git add state.json || true
             if ! git diff --cached --quiet; then
-              git commit -q -m "Update seen listings"
-              git pull -q --rebase -X ours || git rebase --abort
+              git commit -q -m "Update seen listings" || true
+              git pull -q --rebase -X ours || git rebase --abort || true
               git push -q || true
             fi
             sleep 180
